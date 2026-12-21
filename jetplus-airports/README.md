@@ -29,7 +29,7 @@ This plugin publishes one search-friendly page per airport, built from free open
 4. In **Airports → Settings**, set the brand name and the lead email, and review which airport types to import and index.
 5. Under **Airports → All airports**, add JetPlus content and mark your key airports as **Featured**.
 
-Requirements: WordPress 6.4+, PHP 7.4+, MySQL 5.7+/MariaDB 10.3+. The database grows by about 40 MB with the default import types.
+Requirements: WordPress 6.4+, PHP 7.4+ (tested on PHP 8.0.30 and 8.3; PHPCompatibility scan clean for 7.4 and newer), MySQL 5.7+/MariaDB 10.3+. The database grows by about 40 MB with the default import types.
 
 ## Sync details
 

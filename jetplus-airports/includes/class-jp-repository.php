@@ -31,7 +31,7 @@ class JP_Repository {
 	 */
 	public static function get_by_code( $code ) {
 		global $wpdb;
-		$code = strtoupper( trim( (string) $code ) );
+		$code = strtoupper( trim( (string) $code, " \t\n\r\0\x0B" ) );
 		if ( '' === $code || ! preg_match( '/^[A-Z0-9-]{2,16}$/', $code ) ) {
 			return null;
 		}
@@ -94,7 +94,7 @@ class JP_Repository {
 	 */
 	public static function search( $q, $limit = 10, $offset = 0, array $types = array() ) {
 		global $wpdb;
-		$q = trim( (string) $q );
+		$q = trim( (string) $q, " \t\n\r\0\x0B" );
 		if ( mb_strlen( $q ) < 2 ) {
 			return array();
 		}

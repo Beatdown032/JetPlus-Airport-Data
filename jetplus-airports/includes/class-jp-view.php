@@ -73,7 +73,7 @@ class JP_View {
 		);
 		$html = '<div class="jp-airport jp-airport--embed">';
 		foreach ( $only as $s ) {
-			$s = trim( $s );
+			$s = trim( $s, " \t\n\r\0\x0B" );
 			if ( isset( $map[ $s ] ) ) {
 				$html .= call_user_func( array( __CLASS__, $map[ $s ] ), $a );
 			}
@@ -373,7 +373,7 @@ class JP_View {
 		}
 		$html = '<ul class="jp-list jp-list--cols">';
 		foreach ( $rows as $r ) {
-			$codes = trim( ( $r->icao ?: $r->ident ) . ( $r->iata ? ' / ' . $r->iata : '' ) );
+			$codes = trim( ( $r->icao ?: $r->ident ) . ( $r->iata ? ' / ' . $r->iata : '' ), " \t\n\r\0\x0B" );
 			$html .= '<li><a href="' . esc_url( JP_Repository::url( $r ) ) . '">' . esc_html( $r->name ) . '</a> <span class="jp-muted">' . esc_html( $codes . ( $r->municipality ? ' · ' . $r->municipality : '' ) . ( $r->iso_country ? ', ' . $r->iso_country : '' ) ) . '</span></li>';
 		}
 		return $html . '</ul>';
@@ -442,7 +442,7 @@ class JP_View {
 			'DIRT' => __( 'Dirt', 'jetplus-airports' ),
 			'WATER' => __( 'Water', 'jetplus-airports' ),
 		);
-		$key = strtoupper( trim( (string) $surface ) );
+		$key = strtoupper( trim( (string) $surface, " \t\n\r\0\x0B" ) );
 		if ( isset( $map[ $key ] ) ) {
 			return $map[ $key ];
 		}
