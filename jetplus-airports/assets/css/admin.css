@@ -1,0 +1,5 @@
+.jp-filters { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+.jp-narrow { max-width: 560px; }
+.jp-edit__imported { background: #fff; border: 1px solid #dcdcde; padding: 4px 16px; margin: 16px 0; }
+.jp-edit h3 { margin-top: 24px; }
+#jp-hero-preview img { max-width: 300px; height: auto; display: block; margin-bottom: 8px; }
